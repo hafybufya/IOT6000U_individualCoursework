@@ -1,0 +1,13 @@
+# Secrets and local configuration
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store
+.streamlit/secrets.toml
+
+# Local evaluation outputs
+evaluation/results/*
+!evaluation/results/.gitkeep
