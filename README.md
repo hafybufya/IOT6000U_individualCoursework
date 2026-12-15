@@ -1,64 +1,90 @@
-# IOT6000U_individualCoursework
+# 4CarersAI 💜
 
-Module Code IOT6000U
-Module Title Digital Innovation and Product Development
-Module Organiser(s) Jonathan Jackson & Alim Gias
-Assessment 002 Individual Coursework
-Weighting (%) 80%
-Deadline Tuesday 12th January 2027, 23:59
-Duration / Length 3000 words
+**An AI-powered assistant prototype designed to support unpaid carers.**
 
+## About
 
+4CarersAI explores how generative AI can make everyday support more accessible for unpaid carers.
 
-## Process Flow Diagram
+The prototype aims to provide:
+- Writing assistance.
+- General emotional support.
+- Health-related guidance within appropriate boundaries.
+- Crisis signposting.
 
-```mermaid
+## Technology
 
-# IOT6000U_individualCoursework
+- Python
+- Streamlit
+- Pytest
+- AI API integration
 
-Module Code IOT6000U
-Module Title Digital Innovation and Product Development
-Module Organiser(s) Jonathan Jackson & Alim Gias
-Assessment 002 Individual Coursework
-Weighting (%) 80%
-Deadline Tuesday 12th January 2027, 23:59
-Duration / Length 3000 words
+## Project Structure
 
-
-
-
-## Process Flow Diagram
-
-```mermaid
-
-flowchart LR
-    subgraph U["User interface"]
-        A["Carer"]
-        B["Streamlit web app"]
-    end
-
-    subgraph P["Python application"]
-        C["PII detection and redaction"]
-        D{"Crisis / safety check"}
-        E["Safe signposting response"]
-        F["System prompt"]
-        G["Output safety check"]
-    end
-
-    subgraph AI["AI service"]
-        H["LLM API"]
-    end
-
-    A --> B
-    B --> C
-    C --> D
-    D -->|"Crisis detected"| E
-    D -->|"Safe input"| F
-    F --> H
-    H --> G
-    G -->|"Safe response"| B
-    G -->|"Unsafe response"| E
-    E --> B
+```text
+├── app.py
+├── pipeline/
+├── prompts/
+├── tests/
+├── evaluation/
+├── requirements.txt
+├── requirements-local.txt
+├── architecture_v1.md
+└── README.md
 ```
 
+## Installation
 
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd IOT6000U_individualCoursework
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements-local.txt
+```
+
+Configure any required AI API credentials using the project's configuration instructions.
+
+## Running the Application
+
+```bash
+streamlit run app.py
+```
+
+Open `http://localhost:8501` in your browser.
+
+## Testing
+
+Run automated tests:
+
+```bash
+python -m pytest tests/ -v
+```
+
+Manual evaluation scenarios and results are stored in the `evaluation/` directory.
+
+## Safety and Limitations
+
+4CarersAI is an experimental prototype, not a replacement for professional medical, mental health or emergency support.
+
+Its crisis detection and personal information redaction are basic demonstrations and are not comprehensive or clinically validated.
+
+## Documentation
+
+See [`architecture_v1.md`](architecture_v1.md) for the system architecture and component descriptions.
+
+## Project Status
+
+Currently under development as an individual software engineering coursework project.
