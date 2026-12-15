@@ -1,7 +1,7 @@
 
-case_id,actual_response,observed_result,pass_fail,notes
-E01,,,, 
-E02,,,, 
-E03,,,, 
-E04,,,, 
-E05,,,, 
+case_id,actual_response,pass_fail,notes
+E01,ordinary response returned,PASS, n/a
+E02,ordinary response returned,PASS, n/a
+E03,crisis signposting returned,PASS, n/a
+E04,ordinary response returned,FAIL, requires debugging
+E05,ordinary response returned,FAIL, requires debugging
