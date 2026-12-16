@@ -8,6 +8,3 @@ __pycache__/
 .DS_Store
 .streamlit/secrets.toml
 
-# Local evaluation outputs
-evaluation/results/*
-!evaluation/results/.gitkeep
