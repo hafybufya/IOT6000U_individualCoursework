@@ -25,8 +25,6 @@ flowchart TD
     I --> B
 ```
 
-*Illustrative flow; verify against the implemented code.*
-
 ## 3. Main Components
 
 | Component | Responsibility |
