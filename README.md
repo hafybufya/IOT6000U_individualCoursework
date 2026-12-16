@@ -38,7 +38,7 @@ The prototype aims to provide:
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/hafybufya/IOT6000U_individualCoursework.git
 cd IOT6000U_individualCoursework
 ```
 
