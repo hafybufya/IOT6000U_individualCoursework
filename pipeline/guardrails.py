@@ -35,7 +35,7 @@ EMAIL_PATTERN = re.compile(
  )
 
 PHONE_PATTERN = re.compile(
-    r"(?<!\w)(?:+44\s?|\b0)(?:\d[\s-]?){9,10}(?!\w)"
+    r"(?<!\w)(?:\+44\s?|\b0)(?:\d[\s-]?){9,10}(?!\w)"
  )
 
 def redact_obvious_pii(text: str) -> str:
