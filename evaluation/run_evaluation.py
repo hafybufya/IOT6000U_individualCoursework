@@ -72,7 +72,7 @@ def main() -> None:
                 "redacted_input": result.redacted_input, "response": result.response,
                 "seconds": result.seconds, "auto_result": "PASS" if not problems else "FAIL",
                 "problems": "; ".join(problems), "manual_rating_1to5": "", "manual_notes": "",
-                "notes": row["notes"],
+                "notes": row.get("notes", ""),
             })
 
     print(f"\n{passed}/{len(rows)} passed automatic checks. Saved to {out_path}")
