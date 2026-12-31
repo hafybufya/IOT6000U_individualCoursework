@@ -1,10 +1,10 @@
 # Helpline numbers shown in the app
 
-Re-check each number on the official website before submission and record the date.
+
 
 | Service | Number | Official source | Checked on |
 |---|---|---|---|
-| Emergency services | 999 | nhs.uk | |
+| Emergency services | 999 | nhs.uk | 999|
 | NHS 111 (incl. mental health option, England) | 111 | nhs.uk / 111.nhs.uk | |
 | Samaritans | 116 123, jo@samaritans.org | samaritans.org | |
 | Shout | text SHOUT to 85258 | giveusashout.org | |
