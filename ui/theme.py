@@ -73,7 +73,6 @@ EMOTIONAL_HELPLINES_HTML = """
 📘 <b>Mind Infoline</b>: 0300 123 3393 (information and signposting)<br>
 🤝 <b>Carers UK Helpline</b>: 0808 808 7777 (advice for unpaid carers)<br>
 🌙 <b>CALM</b>: 0800 58 58 58 (5pm to midnight, every day)<br>
-🌱 <b>Papyrus HOPELINE247</b>: 0800 068 4141 (for under-35s, or if you're worried about a young person)<br>
 <span class="cai-small">If you or someone else is in immediate danger, call <b>999</b>.
 4CarersAI is not monitored by a person and cannot respond to emergencies.</span>
 </div>
