@@ -4,6 +4,8 @@ import streamlit as st
 from pipeline.config import is_live_ai_configured
 from pipeline.modes import REPLY_LANGUAGES, get_mode
 from pipeline.orchestrator import run_pipeline
+from pipeline.speech import speech_language
+from ui.speech import read_aloud_button, tts_settings
 from ui.theme import apply_theme, hero
 
 NAV_ITEMS = (
@@ -51,6 +53,8 @@ def sidebar(mode: str) -> None:
             st.session_state[display_key] = []
             st.session_state[memory_key] = []
             st.rerun()
+        st.divider()
+        tts_settings()
 
 
 def chat(mode: str, show_language_picker: bool = False) -> None:
@@ -65,6 +69,9 @@ def chat(mode: str, show_language_picker: bool = False) -> None:
     for message in st.session_state[display_key]:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
+            if message["role"] == "assistant":
+                lang = message.get("speech_lang") or speech_language(message["content"])
+                read_aloud_button(message["content"], lang, mode)
 
     user_input = st.chat_input(get_mode(mode).placeholder, key=f"input_{mode}")
     if not user_input:
@@ -83,8 +90,12 @@ def chat(mode: str, show_language_picker: bool = False) -> None:
                 reply_language=reply_language,
             )
         st.markdown(result.response)
+        lang = speech_language(result.response, reply_language)
+        read_aloud_button(result.response, lang, mode)
 
-    st.session_state[display_key].append({"role": "assistant", "content": result.response})
+    st.session_state[display_key].append(
+        {"role": "assistant", "content": result.response, "speech_lang": lang}
+    )
     # Only redacted text (or a placeholder for locally handled messages) is remembered.
     st.session_state[memory_key].extend(result.memory_turns)
 
