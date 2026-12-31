@@ -1,59 +1,20 @@
+"""4CarersAI entry point. Run with: python -m streamlit run app.py
+
+Pages are registered here and the built-in sidebar menu is hidden; navigation
+uses the Home / Translation / Emotional / Medical buttons at the top of each page.
+"""
 import streamlit as st
 
-from pipeline.orchestrator import get_assistant_response
-from pipeline.config import is_live_ai_configured
+from ui.views import emotional_page, home_page, medical_page, translation_page
 
-st.set_page_config(
-    page_title="4CarersAI",
-    page_icon="💜",
-    layout="centered",
-)
+st.set_page_config(page_title="4CarersAI", page_icon="💜", layout="centered")
 
-st.title("💜 4CarersAI")
-st.caption("A prototype support assistant for unpaid carers.")
+PAGES = {
+    "general": st.Page(home_page, title="Home", icon="🏠", url_path="home", default=True),
+    "translation": st.Page(translation_page, title="Translation Lounge", icon="🌿", url_path="translation"),
+    "emotional": st.Page(emotional_page, title="Emotional Support", icon="💗", url_path="emotional"),
+    "medical": st.Page(medical_page, title="Medical Support", icon="🩺", url_path="medical"),
+}
+st.session_state["_pages"] = PAGES  # used by the top navigation buttons
 
-st.info(
-    "This is an educational proof of concept, not a medical service. "
-    "It cannot diagnose conditions, provide emergency care or replace "
-    "a healthcare professional."
-)
-
-if is_live_ai_configured():
-    st.caption("Response mode: AI API")
-else:
-    st.caption("Response mode: demo (no API key configured)")
-
-with st.sidebar:
-    st.header("About this prototype")
-    st.write(
-        "4CarersAI explores how a carer-focused assistant could offer "
-        "general information, supportive wording and signposting."
-    )
-    st.write("Avoid entering real names, addresses, NHS numbers or other identifying details.")
-    if st.button("Clear conversation"):
-        st.session_state.messages = []
-        st.rerun()
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
-
-user_input = st.chat_input("What would you like help with?")
-
-if user_input:
-    st.session_state.messages.append({"role": "user", "content": user_input})
-
-    with st.chat_message("user"):
-        st.markdown(user_input)
-
-    with st.chat_message("assistant"):
-        with st.spinner("Preparing a response..."):
-            response = get_assistant_response(user_input)
-        st.markdown(response)
-
-    st.session_state.messages.append(
-        {"role": "assistant", "content": response}
-    )
+st.navigation(list(PAGES.values()), position="hidden").run()
